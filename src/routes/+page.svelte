@@ -1,30 +1,32 @@
 <script lang="ts">
 	import { createPhysicsEngine } from '$lib/physics.svelte';
 
-	// Crear instancia del motor de físicas
 	const physics = createPhysicsEngine();
 
-	// Referencia al contenedor
 	let container: HTMLDivElement;
 
-	// Inicializar con $effect (Svelte 5)
-	$effect(() => {
-		if (container) {
-			physics.initialize(container);
-		}
+	function initializePhysics(node: HTMLDivElement) {
+		physics.initialize(node);
 
-		// Cleanup automático
-		return () => {
-			physics.cleanup();
+		return {
+			destroy() {
+				physics.cleanup();
+			}
 		};
-	});
+	}
 </script>
 
 <main class="relative w-screen h-screen overflow-hidden">
-	<!-- Contenedor del canvas -->
-	<div bind:this={container} class="w-full h-full"></div>
+	<div
+		bind:this={container}
+		use:initializePhysics
+		class="w-full h-full"
+		role="application"
+		aria-label="Physics simulation canvas"
+		tabindex="0"
+	/>
+	s
 
-	<!-- Panel de debug -->
 	{#if physics.isInitialized}
 		<div
 			class="absolute top-4 left-4 bg-black/70 text-white p-4 rounded-lg font-mono text-sm backdrop-blur-sm"

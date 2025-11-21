@@ -2,21 +2,6 @@ import type { Vector2D, Dimensions } from '$lib/types/physics';
 import type { Body } from 'matter-js';
 
 /**
- * Verifica si un punto está dentro de un círculo
- * Útil para detección de click/hover
- */
-export function isPointInCircle(
-  point: Vector2D,
-  circleCenter: Vector2D,
-  radius: number
-): boolean {
-  const dx = point.x - circleCenter.x;
-  const dy = point.y - circleCenter.y;
-  const distanceSquared = dx * dx + dy * dy;
-  return distanceSquared <= radius * radius;
-}
-
-/**
  * Calcula la distancia entre dos puntos
  */
 export function distance(p1: Vector2D, p2: Vector2D): number {
@@ -27,7 +12,6 @@ export function distance(p1: Vector2D, p2: Vector2D): number {
 
 /**
  * Calcula la velocidad entre dos posiciones y un intervalo de tiempo
- * Útil para calcular velocidad de "lanzamiento" al soltar el drag
  */
 export function calculateVelocity(
   startPos: Vector2D,
