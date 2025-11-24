@@ -24,7 +24,7 @@
 		role="application"
 		aria-label="Physics simulation canvas"
 		tabindex="0"
-	/>
+	></div>
 	s
 
 	{#if physics.isInitialized}
